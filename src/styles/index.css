@@ -1,0 +1,321 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'tailwindcss';
+
+/*
+ * SNKRS design tokens
+ * The interface is ink, white and studio grey. Colour only ever comes from a
+ * shoe, through the --tone custom property set on its stage.
+ */
+@theme {
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #0e0f11;
+  --color-night: #15171a;
+  --color-graphite: #585c63;
+  --color-ash: #a6abb2;
+  --color-line: #d8dadd;
+  --color-plate: #eceded;
+  --color-sale: #c3200f;
+  --color-go: #1b7441;
+
+  --radius-*: initial;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+  body {
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  button,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Type roles */
+@utility type-campaign {
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+@utility type-title {
+  font-stretch: 118%;
+  font-weight: 750;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+@utility type-name {
+  font-stretch: 108%;
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+@utility nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Page gutters */
+@utility shell {
+  width: 100%;
+  max-width: 108rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Buttons fill from the sole up. */
+@utility btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  overflow: hidden;
+  font-weight: 620;
+  font-stretch: 106%;
+  text-align: center;
+  color: var(--btn-ink);
+  background: var(--btn-bg);
+  border: 1.5px solid var(--btn-edge, var(--btn-bg));
+  transition: color 0.35s var(--ease-out);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-fill);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s var(--ease-out);
+  }
+  & svg {
+    transition: transform 0.35s var(--ease-out);
+  }
+  &:active:not(:disabled) {
+    scale: 0.985;
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: var(--btn-ink-hover);
+      &::before {
+        transform: none;
+      }
+      & svg.nudge {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+@utility btn-ink {
+  --btn-bg: var(--color-ink);
+  --btn-ink: var(--color-white);
+  --btn-fill: var(--color-white);
+  --btn-ink-hover: var(--color-ink);
+  --btn-edge: var(--color-ink);
+}
+@utility btn-white {
+  --btn-bg: var(--color-white);
+  --btn-ink: var(--color-ink);
+  --btn-fill: var(--color-ink);
+  --btn-ink-hover: var(--color-white);
+}
+@utility btn-line {
+  --btn-bg: transparent;
+  --btn-ink: currentColor;
+  --btn-fill: var(--color-ink);
+  --btn-ink-hover: var(--color-white);
+  --btn-edge: var(--color-ink);
+}
+
+/* Text links carry the same bar as the active navigation item. */
+@utility link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--ease-out);
+  @media (hover: hover) {
+    &:hover {
+      background-size: 0 1.5px;
+      background-position: right bottom;
+    }
+  }
+}
+@utility link-quiet {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--ease-out);
+  @media (hover: hover) {
+    &:hover {
+      background-size: 100% 1.5px;
+    }
+  }
+}
+
+@utility icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--color-white);
+  border: 1px solid #8b9097;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--color-sale);
+    box-shadow: inset 0 0 0 1px var(--color-sale);
+  }
+}
+
+/* The wordmark: one word, sliced at the midsole. */
+.wordmark {
+  display: inline-grid;
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+.wordmark > span {
+  grid-area: 1 / 1;
+  padding-block: 0.03em;
+  padding-inline-end: 0.08em;
+  transition: transform 0.45s var(--ease-out);
+}
+.wordmark > span:first-child {
+  clip-path: inset(-5% -5% 41% -5%);
+}
+.wordmark > span:last-child {
+  clip-path: inset(67% -5% -5% -5%);
+  transform: translateX(0.085em);
+}
+@media (hover: hover) {
+  a:hover > .wordmark > span:last-child {
+    transform: none;
+  }
+}
+
+.stage {
+  background-color: var(--tone, var(--color-plate));
+}
+
+.skeleton {
+  background: linear-gradient(100deg, var(--color-plate) 40%, #f7f7f7 50%, var(--color-plate) 60%) 0 0 / 300% 100%;
+  animation: sheen 1.4s linear infinite;
+}
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes nudge-x {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+.shake {
+  animation: nudge-x 0.36s ease-in-out;
+}
+
+/* Page changes run on the View Transitions API; product images morph. */
+::view-transition-old(root) {
+  animation: page-out 0.18s ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.42s var(--ease-out) both;
+}
+::view-transition-group(product-stage) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
