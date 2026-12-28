@@ -1,0 +1,19 @@
+# Keys and secrets
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.key
+*ssh-agent*
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Logs and OS files
+*.log
+.DS_Store
